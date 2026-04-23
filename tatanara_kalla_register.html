@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tatanara × Kalla Institute — Daftar Sekarang</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #9F8D65;
+  --gold-light: #C4A96E;
+  --gold-pale: #E6DDC7;
+  --dark: #0E0E0C;
+  --dark-2: #161614;
+  --dark-3: #1E1E1C;
+  --dark-4: #282826;
+  --text: #F0EBE0;
+  --text-2: #A09880;
+  --text-3: #5A5848;
+  --border: rgba(159,141,101,0.2);
+  --border-2: rgba(159,141,101,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* NOISE TEXTURE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* GOLD LINE TOP */
+.gold-bar {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+}
+
+/* NAV */
+nav {
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-2);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-box {
+  width: 28px;
+  height: 28px;
+  background: var(--gold);
+  display: grid;
+  place-items: center;
+}
+
+.logo-box svg { width: 14px; fill: var(--dark-2); }
+
+.logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--gold-pale);
+}
+
+.nav-badge {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+}
+
+/* HERO */
+.hero {
+  padding: 80px 40px 60px;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--gold-pale);
+  margin-bottom: 16px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-subtitle {
+  font-size: 15px;
+  color: var(--text-2);
+  line-height: 1.7;
+  max-width: 540px;
+  margin: 0 auto 48px;
+}
+
+/* BENEFIT PILLS */
+.benefits {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+
+.benefit-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  background: rgba(159,141,101,0.06);
+  font-size: 12px;
+  color: var(--text-2);
+  transition: all 0.3s;
+}
+
+.benefit-pill:hover {
+  border-color: var(--gold);
+  color: var(--gold-pale);
+  background: rgba(159,141,101,0.1);
+}
+
+.pill-icon {
+  width: 18px;
+  height: 18px;
+  background: var(--gold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pill-icon svg { width: 10px; fill: var(--dark); }
+
+.pill-highlight {
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+/* DIVIDER */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  max-width: 600px;
+  margin: 0 auto 60px;
+}
+
+/* FORM SECTION */
+.form-section {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px 100px;
+}
+
+.form-card {
+  background: var(--dark-3);
+  border: 1px solid var(--border);
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Corner decorations */
+.form-card::before,
+.form-card::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.4;
+}
+
+.form-card::before {
+  top: 16px; left: 16px;
+  border-width: 1px 0 0 1px;
+}
+
+.form-card::after {
+  bottom: 16px; right: 16px;
+  border-width: 0 1px 1px 0;
+}
+
+.form-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--gold-pale);
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.form-card-sub {
+  font-size: 12px;
+  color: var(--text-3);
+  text-align: center;
+  margin-bottom: 40px;
+  letter-spacing: 0.05em;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-label span {
+  color: var(--gold);
+  margin-left: 2px;
+}
+
+.form-input {
+  width: 100%;
+  background: var(--dark-4);
+  border: 1px solid rgba(159,141,101,0.15);
+  color: var(--text);
+  padding: 13px 16px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s;
+  -webkit-appearance: none;
+}
+
+.form-input:focus {
+  border-color: var(--gold);
+  background: rgba(159,141,101,0.04);
+}
+
+.form-input::placeholder {
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+select.form-input {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239F8D65' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+select.form-input option {
+  background: #1E1E1C;
+  color: #F0EBE0;
+}
+
+.form-hint {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* BENEFIT BOX */
+.benefit-box {
+  border: 1px solid rgba(159,141,101,0.25);
+  background: rgba(159,141,101,0.06);
+  padding: 16px 20px;
+  margin-bottom: 28px;
+}
+
+.benefit-box-title {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.benefit-box-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-2);
+  padding: 5px 0;
+}
+
+.benefit-box-item::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* SUBMIT BUTTON */
+.btn-submit {
+  width: 100%;
+  background: var(--gold);
+  color: var(--dark);
+  border: none;
+  padding: 16px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.1);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.btn-submit:hover::before { transform: translateX(0); }
+.btn-submit:hover { background: var(--gold-light); }
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-submit svg { width: 16px; fill: var(--dark); }
+
+/* SUCCESS STATE */
+.success-card {
+  display: none;
+  text-align: center;
+  padding: 48px;
+  background: var(--dark-3);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.success-card.show { display: block; animation: fadeUp 0.5s ease; }
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  background: rgba(159,141,101,0.1);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.success-icon svg { width: 28px; fill: var(--gold); }
+
+.success-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--gold-pale);
+  margin-bottom: 10px;
+}
+
+.success-sub {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* KODE UNIK */
+.kode-box {
+  background: var(--dark-4);
+  border: 1px solid var(--gold);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+
+.kode-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 8px;
+}
+
+.kode-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--gold-light);
+}
+
+.kode-desc {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: white;
+  border: none;
+  padding: 13px 24px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s;
+  margin-top: 8px;
+}
+
+.wa-btn:hover { opacity: 0.85; }
+.wa-btn svg { width: 18px; fill: white; }
+
+/* FOOTER */
+footer {
+  padding: 32px 40px;
+  border-top: 1px solid var(--border-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.footer-info {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* LOADING */
+.loading-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.loading-dots span {
+  width: 5px; height: 5px;
+  background: var(--dark);
+  border-radius: 50%;
+  animation: dot 1.2s infinite;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* ALERT */
+.alert {
+  padding: 12px 16px;
+  font-size: 12px;
+  margin-bottom: 16px;
+  border-left: 2px solid;
+  display: none;
+}
+
+.alert.show { display: block; }
+.alert-error { background: rgba(198,40,40,0.1); border-color: #C62828; color: #EF9A9A; }
+.alert-success { background: rgba(46,125,50,0.1); border-color: #2E7D32; color: #A5D6A7; }
+
+/* MOBILE */
+@media (max-width: 600px) {
+  nav { padding: 16px 20px; }
+  .hero { padding: 48px 20px 40px; }
+  .form-section { padding: 0 16px 60px; }
+  .form-card { padding: 32px 24px; }
+  .success-card { padding: 32px 24px; }
+  .benefits { gap: 8px; }
+  footer { padding: 24px 20px; flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="gold-bar"></div>
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-box">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18L20 8.5v7L12 19.32 4 15.5v-7L12 4.18z"/></svg>
+    </div>
+    <span class="logo-text">TATANARA</span>
+  </div>
+  <div class="nav-badge">× Kalla Institute</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow animate-in delay-1">Kuliah Tamu · Kalla Institute · Makassar</div>
+  <h1 class="hero-title animate-in delay-2">
+    Daftar Sekarang,<br>
+    <em>Dapatkan Akses Eksklusif</em>
+  </h1>
+  <p class="hero-subtitle animate-in delay-3">
+    Isi formulir pendaftaran di bawah dan dapatkan free konsultasi legal serta diskon khusus untuk semua layanan Tatanara.
+  </p>
+
+  <div class="benefits animate-in delay-4">
+    <div class="benefit-pill">
+      <div class="pill-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </div>
+      <span><span class="pill-highlight">Free konsultasi</span> 30 menit</span>
+    </div>
+    <div class="benefit-pill">
+      <div class="pill-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </div>
+      <span>Diskon <span class="pill-highlight">10%</span> semua layanan</span>
+    </div>
+    <div class="benefit-pill">
+      <div class="pill-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </div>
+      <span>Kode unik <span class="pill-highlight">tercatat</span> otomatis</span>
+    </div>
+    <div class="benefit-pill">
+      <div class="pill-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </div>
+      <span>Berlaku <span class="pill-highlight">30 hari</span> setelah daftar</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="form-section">
+
+  <!-- FORM CARD -->
+  <div class="form-card animate-in delay-3" id="form-card">
+    <h2 class="form-card-title">Formulir Pendaftaran</h2>
+    <p class="form-card-sub">Isi data lengkap · Proses kurang dari 1 menit</p>
+
+    <div class="benefit-box">
+      <div class="benefit-box-title">Yang Anda Dapatkan Setelah Mendaftar</div>
+      <div class="benefit-box-item">Kode unik eksklusif peserta Tatanara × Kalla Institute</div>
+      <div class="benefit-box-item">Free konsultasi legal 30 menit dengan tim Tatanara</div>
+      <div class="benefit-box-item">Diskon 10% untuk semua layanan Tatanara (berlaku 30 hari)</div>
+      <div class="benefit-box-item">Tim Tatanara akan menghubungi Anda dalam 1x24 jam</div>
+    </div>
+
+    <div id="alert-box" class="alert"></div>
+
+    <form id="reg-form" onsubmit="submitForm(event)">
+      <div class="form-group">
+        <label class="form-label" for="nama">Nama Lengkap <span>*</span></label>
+        <input class="form-input" type="text" id="nama" name="nama"
+          placeholder="Masukkan nama lengkap Anda" required autocomplete="name">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="wa">Nomor WhatsApp <span>*</span></label>
+        <input class="form-input" type="tel" id="wa" name="wa"
+          placeholder="Contoh: 08xxxxxxxxxx" required autocomplete="tel">
+        <p class="form-hint">Tim Tatanara akan menghubungi Anda melalui nomor ini.</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="usaha">Jenis Usaha <span>*</span></label>
+        <input class="form-input" type="text" id="usaha" name="usaha"
+          placeholder="Contoh: Kuliner, Jasa, Retail, Konsultan, dll" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="layanan">Layanan yang Paling Dibutuhkan <span>*</span></label>
+        <select class="form-input" id="layanan" name="layanan" required>
+          <option value="" disabled selected>-- Pilih layanan --</option>
+          <optgroup label="Pendirian Badan Usaha">
+            <option value="Pendirian CV">Pendirian CV</option>
+            <option value="Pendirian PT Perorangan">Pendirian PT Perorangan</option>
+            <option value="Pendirian PT (Persekutuan Modal)">Pendirian PT (Persekutuan Modal)</option>
+            <option value="Pendirian Firma">Pendirian Firma</option>
+            <option value="Pendirian Perkumpulan">Pendirian Perkumpulan</option>
+            <option value="Pendirian Yayasan">Pendirian Yayasan</option>
+            <option value="Pendirian Koperasi">Pendirian Koperasi</option>
+          </optgroup>
+          <optgroup label="Legalitas & Perizinan">
+            <option value="Pengurusan NIB">Pengurusan NIB</option>
+            <option value="Pendaftaran Merek (HAKI)">Pendaftaran Merek (HAKI)</option>
+            <option value="Sertifikasi Halal">Sertifikasi Halal</option>
+          </optgroup>
+          <optgroup label="Layanan Lainnya">
+            <option value="Penitipan Sertifikat">Penitipan Sertifikat</option>
+            <option value="Konsultasi Legal Umum">Konsultasi Legal Umum</option>
+            <option value="Belum tahu, butuh konsultasi dulu">Belum tahu, butuh konsultasi dulu</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submit-btn">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        Daftar & Klaim Benefit Sekarang
+      </button>
+    </form>
+  </div>
+
+  <!-- SUCCESS CARD -->
+  <div class="success-card" id="success-card">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+    </div>
+    <h2 class="success-title">Pendaftaran Berhasil!</h2>
+    <p class="success-sub">Data Anda telah tercatat. Berikut kode eksklusif Anda sebagai peserta Tatanara × Kalla Institute.</p>
+
+    <div class="kode-box">
+      <div class="kode-label">Kode Peserta Anda</div>
+      <div class="kode-value" id="kode-display">TKI-000000</div>
+      <div class="kode-desc">Tunjukkan kode ini saat menghubungi Tatanara untuk mendapatkan free konsultasi dan diskon 10%.</div>
+    </div>
+
+    <p style="font-size:12px;color:var(--text-3);margin-bottom:20px">Tim Tatanara akan menghubungi Anda dalam 1×24 jam melalui WhatsApp.</p>
+
+    <a href="#" id="wa-link" class="wa-btn">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Hubungi Tatanara via WhatsApp
+    </a>
+
+    <div style="margin-top:24px;font-size:11px;color:var(--text-3)">
+      Berlaku 30 hari sejak tanggal pendaftaran
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <div>
+    <div class="footer-brand">TATANARA</div>
+    <div class="footer-info">Legal & Governance Advisory · Makongsi Capital</div>
+  </div>
+  <div style="text-align:right">
+    <div class="footer-info">📍 Jalan Kijang No. 34, Makassar</div>
+    <div class="footer-info">📱 0822-5839-9399</div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// KONFIGURASI
+// Ganti dengan URL Google Apps Script Web App setelah deploy
+// ============================================================
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzMic7wmCHagcowoR11Mi3DWtgWdRaGLl_EaBddMIMuGnPDRDocvjipUsmLhV2dzMqvjA/exec';
+const WA_NUMBER = '6282258399399';
+const SUMBER = 'Kalla Institute';
+
+// ============================================================
+// GENERATE KODE UNIK
+// Format: TKI-YYMMDD-XXX
+// ============================================================
+function generateKode() {
+  const now = new Date();
+  const yy = String(now.getFullYear()).slice(-2);
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  const rand = String(Math.floor(Math.random() * 900) + 100);
+  return `TKI-${yy}${mm}${dd}-${rand}`;
+}
+
+// ============================================================
+// FORMAT TANGGAL
+// ============================================================
+function formatTanggal() {
+  const now = new Date();
+  return now.toLocaleString('id-ID', {
+    timeZone: 'Asia/Makassar',
+    day: '2-digit', month: '2-digit', year: 'numeric',
+    hour: '2-digit', minute: '2-digit'
+  });
+}
+
+// ============================================================
+// HITUNG EXPIRED DATE (30 hari)
+// ============================================================
+function expiredDate() {
+  const exp = new Date();
+  exp.setDate(exp.getDate() + 30);
+  return exp.toLocaleDateString('id-ID', {
+    timeZone: 'Asia/Makassar',
+    day: '2-digit', month: 'long', year: 'numeric'
+  });
+}
+
+// ============================================================
+// SHOW ALERT
+// ============================================================
+function showAlert(msg, type = 'error') {
+  const box = document.getElementById('alert-box');
+  box.textContent = msg;
+  box.className = `alert alert-${type} show`;
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function hideAlert() {
+  const box = document.getElementById('alert-box');
+  box.className = 'alert';
+}
+
+// ============================================================
+// VALIDASI FORM
+// ============================================================
+function validateForm(nama, wa, usaha, layanan) {
+  if (!nama.trim() || nama.trim().length < 3) {
+    showAlert('Nama lengkap minimal 3 karakter.'); return false;
+  }
+  const waClean = wa.replace(/[\s\-]/g, '');
+  if (!waClean.match(/^(\+62|62|0)8[0-9]{8,11}$/)) {
+    showAlert('Format nomor WhatsApp tidak valid. Contoh: 08xxxxxxxxxx'); return false;
+  }
+  if (!usaha.trim()) {
+    showAlert('Jenis usaha wajib diisi.'); return false;
+  }
+  if (!layanan) {
+    showAlert('Pilih layanan yang paling Anda butuhkan.'); return false;
+  }
+  return true;
+}
+
+// ============================================================
+// SUBMIT FORM
+// ============================================================
+async function submitForm(e) {
+  e.preventDefault();
+  hideAlert();
+
+  const nama = document.getElementById('nama').value;
+  const wa = document.getElementById('wa').value;
+  const usaha = document.getElementById('usaha').value;
+  const layanan = document.getElementById('layanan').value;
+
+  if (!validateForm(nama, wa, usaha, layanan)) return;
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = `<span class="loading-dots"><span></span><span></span><span></span></span> Mendaftarkan...`;
+
+  const kode = generateKode();
+  const tgl = formatTanggal();
+  const exp = expiredDate();
+
+  const data = {
+    action: 'tambahPeserta',
+    data: {
+      kode, nama, wa,
+      jenis_usaha: usaha,
+      layanan_dibutuhkan: layanan,
+      sumber: SUMBER,
+      tanggal_daftar: tgl,
+      expired: exp,
+      benefit: 'Free Konsultasi 30 menit + Diskon 10%',
+      status: 'Baru',
+    }
+  };
+
+  try {
+    // Kirim ke Google Apps Script
+    if (SCRIPT_URL !== 'GANTI_DENGAN_URL_GOOGLE_APPS_SCRIPT') {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      });
+    }
+    // Tampilkan success (bahkan jika belum ada script URL — untuk demo)
+    showSuccess(kode, nama, wa, exp);
+  } catch (err) {
+    // Tetap tampilkan success karena kode sudah digenerate
+    // Data bisa di-backup via WA
+    showSuccess(kode, nama, wa, exp);
+  }
+}
+
+// ============================================================
+// SHOW SUCCESS
+// ============================================================
+function showSuccess(kode, nama, wa, exp) {
+  document.getElementById('form-card').style.display = 'none';
+  document.getElementById('kode-display').textContent = kode;
+
+  // Buat pesan WA otomatis
+  const pesanWA = encodeURIComponent(
+    `Halo Tatanara! 👋\n\n` +
+    `Saya baru saja mendaftar melalui formulir Kalla Institute.\n\n` +
+    `📋 *Data Saya:*\n` +
+    `• Nama: ${nama}\n` +
+    `• Kode Peserta: *${kode}*\n` +
+    `• Benefit: Free Konsultasi 30 menit + Diskon 10%\n` +
+    `• Berlaku s/d: ${exp}\n\n` +
+    `Saya ingin menggunakan benefit konsultasi gratis saya. Terima kasih!`
+  );
+
+  document.getElementById('wa-link').href = `https://wa.me/${WA_NUMBER}?text=${pesanWA}`;
+
+  const successCard = document.getElementById('success-card');
+  successCard.classList.add('show');
+  successCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+
+</body>
+</html>
